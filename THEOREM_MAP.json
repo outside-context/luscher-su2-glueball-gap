@@ -1,0 +1,63 @@
+{
+  "archive": "luscher-su2-glueball-gap-v2",
+  "theorems": [
+    {
+      "id": "Thm 2.1",
+      "name": "Rotationally Averaged Confinement and Weighted-Hardy Oscillator Bound",
+      "paper_ref": "paper/main.tex#thm:confinement",
+      "lean_helper_decls": [
+        "YmqmMassGap3.weighted_hardy_d_ge_3"
+      ],
+      "scope": "Paper functional analysis (Kato essential self-adjointness, SO(3)_space Haar averaging, 9D weighted Hardy {p^2,r}>=0, unbounded Lowner-Heinz) + Lean integer inequality."
+    },
+    {
+      "id": "Cor 2.2",
+      "name": "Global Tail Positivity and Analytic High-Spin Exclusion (J >= 9)",
+      "paper_ref": "paper/main.tex#cor:tail",
+      "lean_helper_decls": [
+        "YmqmMassGap3.tail_wall_clears_7",
+        "YmqmMassGap3.global_A_rem_margin",
+        "YmqmMassGap3.hardy_excludes_J_ge_9"
+      ],
+      "scope": "Commuting tail operator D = 7(I - P_19) + averaged 9D radial Hardy bound + Lean cleared-denominator arithmetic."
+    },
+    {
+      "id": "Prop 3.1",
+      "name": "Exact SO(3)_color x SO(3)_space Highest-Weight Ring and Invariant Calculus",
+      "paper_ref": "paper/main.tex#prop:invcalc",
+      "lean_helper_decls": [
+        "YmqmMassGap3.klein_four_kills_spin1",
+        "YmqmMassGap3.no_hw_generator_J1",
+        "YmqmMassGap3.core_sector_dims_verified"
+      ],
+      "python_checks": [
+        "scripts/verify_luscher_ymqm.py:verify_cartesian_crosscheck",
+        "scripts/verify_luscher_ymqm.py:build_sector_arb"
+      ]
+    },
+    {
+      "id": "Thm 3.2",
+      "name": "Bazley-Fox Closure and Certified Rump Sylvester Congruence",
+      "paper_ref": "paper/main.tex#thm:bazley",
+      "lean_helper_decls": [
+        "YmqmMassGap3.bazley_projection_identity",
+        "YmqmMassGap3.bazley_monotonicity"
+      ]
+    },
+    {
+      "id": "Thm 4.1",
+      "name": "Certified Continuum Glueball Spectrum, Representation Content, and Mass Gaps Below 13/2",
+      "paper_ref": "paper/main.tex#thm:main",
+      "cert_file": "certs/luscher_su2_3mat_R40_cert.json",
+      "python_checks": [
+        "scripts/verify_luscher_ymqm.py:run_certification",
+        "scripts/test_verify_negative.py"
+      ],
+      "lean_helper_decls": [
+        "YmqmMassGap3.certified_glueball_ordering_arith",
+        "YmqmMassGap3.certified_glueball_gaps_arith",
+        "YmqmMassGap3.certified_glueball_mass_ratio_arith"
+      ]
+    }
+  ]
+}

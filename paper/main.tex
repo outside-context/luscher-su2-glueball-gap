@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Hphys}{\mathcal{H}_{\mathrm{phys}}}
+\newcommand{\Arem}{A_{\mathrm{rem}}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{\textbf{Certified Continuum Glueball Spectrum, Representation Ordering, and Mass Gaps for Three-Matrix Bosonic $\mathrm{SU}(2)$ Yang--Mills Quantum Mechanics}}
+\author{Whetstone Math}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a rigorous, computer-assisted eigenvalue-counting, $\mathrm{SO}(3)_{\mathrm{space}} \times \mathbb{Z}_2^P$ representation-ordering, and glueball mass-gap theorem for the untruncated three-matrix bosonic $\mathrm{SU}(2)$ spatially constant (L\"uscher zero-mode) Yang--Mills Hamiltonian
+\[
+H_3 = \frac{1}{2}\sum_{i=1}^3 (-\Delta_{x_i}) + \frac{1}{2}\sum_{1 \le i < j \le 3} |x_i \times x_j|^2
+\qquad\text{on}\qquad
+\Hphys = L^2(\R^{3\times 3})^{\mathrm{SO}(3)_{\mathrm{color}}}.
+\]
+Although the low-lying numerical glueball spectrum ($0^{++}, 2^{++}, 0^{++*}$) was computed variationally in the small-volume Yang--Mills literature, noncompact classical flat valleys $x_i \times x_j = 0$ prevent finite-dimensional variational diagonalization from certifying lower bounds or excluding eigenvalues in untested spin-parity sectors. We introduce two analytic confinement upgrades: $\mathrm{SO}(3)_{\mathrm{space}}$ Haar averaging strengthens the linear transverse-oscillator bound by $50\%$ to $H_3 \succeq \frac{1}{4}p^2 + \frac{3}{2\sqrt{2}}\,r$, and the $d \ge 3$ weighted-Hardy anticommutator positivity $\{p^2, r\} \succeq 0$ yields the explicit oscillator-number bound $H_3 \succeq \sqrt{\frac{9}{8}(2N_9 + \frac{9}{2})}$. Setting $D = 7(I - P_{19})$ gives global strict positivity $\Arem := H_3 - D \succeq (\sqrt{50.0625} - 7)I \succ 0$, while the averaged 9D radial Hardy bound excludes all spatial spins $J \ge 9$ strictly above $13/2 = 6.50$. By the Klein four-group stabilizer of a generic $3\times 3$ symmetric matrix $Q = X^T X$, the spin-$1$ sectors $J = 1^\pm$ vanish identically. Using a uniform null-polarization highest-weight basis $D^\epsilon e_1^a e_2^b e_3^c A^u B^v C^w$ with pure-integer $(\Delta_Y, \Gamma)$ invariant calculus (cross-checked in exact Gaussian-integer arithmetic against direct 9-variable Cartesian differentiation), Bazley--Fox intermediate lower Hamiltonians $L_R \preceq H_3$, and per-row Rump Sylvester congruence in $80$-digit Arb across all $16$ remaining finite $(J, P)$ blocks ($J \in \{0, 2, \dots, 8\}, P = \pm$), we prove that $\operatorname{rank}\mathbf{1}_{(-\infty, 13/2]}(H_3) = 7$ with exact representation content $V_0^+ \oplus V_2^+ \oplus V_0^+$:
+\begin{align*}
+E_0\,(0^{++},\;\times 1) &\in [4.11671970,\, 4.11671976], \\
+E_{1..5}\,(2^{++},\;\times 5) &\in [6.01449578,\, 6.01449920], \\
+E_6\,(0^{++*},\;\times 1) &\in [6.38633139,\, 6.38635830], \qquad E_7 > \frac{13}{2},
+\end{align*}
+yielding the certified tensor and excited-scalar glueball mass gaps $\Delta_{2^{++}} \in [1.89777602, 1.89777950]$, $\Delta_{0^{++*}} \in [2.26961163, 2.26963860]$, and strict mass ratio $m(0^{++*})/m(2^{++}) \in [1.195930, 1.195947] > 1$. A companion zero-dependency Lean~4 (\texttt{v4.36.0}) package checks $12$ algebraic/arithmetic helper lemmas and compiled literal regression examples.
+\end{abstract}
+
+\section{Introduction}
+
+The three-matrix bosonic $\mathrm{SU}(2)$ Yang--Mills Hamiltonian~\eqref{eq:H3-def} governs spatially constant gauge fields $X = (x_1, x_2, x_3) \in \R^{3\times 3}$ (three adjoint color vectors $x_i \in \R^3 \cong \mathfrak{su}(2)$) and arises as the leading zero-mode Hamiltonian in L\"uscher's small-volume analysis of $3+1\mathrm{D}$ $\mathrm{SU}(2)$ Yang--Mills theory on a spatial torus $T^3$~\cite{Luscher1983,LuscherMunster1984,KollerVanBaal1988}. After rescaling the coupling to unity, the physical operator is the unique self-adjoint closure of
+\begin{equation}\label{eq:H3-def}
+H_3 = \frac{1}{2}\sum_{i=1}^3 (-\Delta_{x_i}) + \frac{1}{2}\sum_{1 \le i < j \le 3} |x_i \times x_j|^2
+\qquad\text{on}\qquad
+\Hphys = L^2(\R^{3\times 3})^{\mathrm{SO}(3)_{\mathrm{color}}}.
+\end{equation}
+We emphasize two scope boundaries upfront: first, ``untruncated'' or ``continuum'' refers to the full infinite-dimensional quantum-mechanical operator~\eqref{eq:H3-def} on $L^2(\R^9)^{\mathrm{SO}(3)_{\mathrm{color}}}$ (as opposed to finite-basis matrix truncations), not to the continuum limit of full $3+1\mathrm{D}$ Yang--Mills field theory; second, the full small-volume $T^3$ effective theory includes nonzero-mode corrections and cubic-torus breaking of the continuous spatial $\mathrm{SO}(3)_{\mathrm{space}}$ symmetry enjoyed by~\eqref{eq:H3-def}.
+
+Classically, $V(X) = \frac{1}{2}\sum_{i<j}|x_i \times x_j|^2$ vanishes along the noncompact flat valleys of rank-$\le 1$ matrices $X$. Simon~\cite{Simon1983} proved that transverse quantum fluctuations nonetheless render the spectrum of $H_3$ purely discrete. Numerical studies of this spatially constant $\mathrm{SU}(2)$ Hamiltonian—building on L\"uscher~\cite{Luscher1983}, Badalian~\cite{Badalian1984}, and Koller--van Baal~\cite{KollerVanBaal1988}, and carried to high precision by Wosiek~\cite{Wosiek2002a}, Campostrini--Wosiek~\cite{CampostriniWosiek2004}, and Pavel~\cite{Pavel2007,Pavel2010}—computed the low-lying glueball spectrum and identified the scalar ground state $0^{++}$, the five-fold tensor excitation $2^{++}$, and the excited scalar $0^{++*}$ (Table~\ref{tab:comparison}); related gauge-singlet counting, coercivity, and bootstrap studies appear in~\cite{GarciaDelMoral2006,Trzetrzelewski2007,BoultonGarciaDelMoralRestuccia2010,HanHartnollKruthoff2020,Trzetrzelewski2025}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison of low-lying states of $H_3$ against the numerical benchmarks of Campostrini--Wosiek~\cite{CampostriniWosiek2004} and Pavel~\cite{Pavel2007,Pavel2010}. Prior works establish variational estimates; Theorem~\ref{thm:main} certifies rigorous two-sided untruncated enclosures and complete all-spin-parity counting below $13/2 = 6.50$.}
+\label{tab:comparison}
+\begin{tabular}{@{}llll@{}}
+\toprule
+State ($J^{PC}$) & Mult. & Prior numerical~\cite{CampostriniWosiek2004,Pavel2007,Pavel2010} & Certified here (Thm.~\ref{thm:main}) \\
+\midrule
+$E_0$ ($0^{++}$) & $1$ & $\approx 4.11672$ & $[4.11671970,\, 4.11671976]$ \\
+$E_{1..5}$ ($2^{++}$) & $5$ & $\approx 6.0145$ & $[6.01449578,\, 6.01449920]$ \\
+$E_6$ ($0^{++*}$) & $1$ & $\approx 6.3864$ & $[6.38633139,\, 6.38635830]$ \\
+$E_7$ (all $J^P$) & --- & --- & $> 13/2 = 6.50$ (all $J\ge 0, P=\pm$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Variational convergence across finite cutoffs, however, supplies only approximate upper bounds and cannot mathematically exclude missed eigenvalues in unexamined spatial-spin sectors or flat-direction escape channels. Our contribution is \emph{rigorous two-sided continuum certification} of the complete low-lying glueball spectrum below $13/2$, its $\mathrm{SO}(3)_{\mathrm{space}} \times \mathbb{Z}_2^P$ representation content $V_0^+ \oplus V_2^+ \oplus V_0^+$, and both physical mass gaps $\Delta_{2^{++}}, \Delta_{0^{++*}}$ (and their ratio $m(0^{++*})/m(2^{++}) > 1$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_luscher_spectrum.pdf}
+\caption{(a)~Certified continuum glueball spectrum of $H_3$ across spatial spins $J$ (both parities $P = \pm$), showing exact representation content $V_0^+ \oplus V_2^+ \oplus V_0^+$ ($1 + 5 + 1 = 7$ states) below $13/2 = 6.50$, the empty spin-$1$ selection rule ($J=1^\pm \equiv 0$), Bazley--Arb exclusion on $J = 3,\dots,8$, and analytic Hardy exclusion on $J \ge 9$. Displayed interval labels are outward-rounded to contain the certified enclosures. (b)~Rotationally averaged weighted-Hardy confinement bound $\sqrt{\frac{9}{8}(2N_9 + \frac{9}{2})}$ versus the unaveraged bound and tail operator $D = 7(I - P_{19})$.}
+\label{fig:overview}
+\end{figure}
+
+\section{Rotationally Averaged Confinement and Weighted-Hardy Oscillator Bound}
+
+Let $p^2 = -\Delta_X = \sum_{i=1}^3 (-\Delta_{x_i})$ and $r^2 = \Tr(X^T X) = \sum_{i=1}^3 |x_i|^2$ on $\R^9 \cong \R^{3\times 3}$, and let $N_9 = \frac{1}{2}(p^2 + r^2 - 9)$ be the nine-dimensional harmonic-oscillator number operator (essentially self-adjoint on $C_c^\infty(\R^9)$ with spectrum $\N$). Since $V(X) \ge 0$ is smooth and locally bounded, $H_3$ is essentially self-adjoint on $C_c^\infty(\R^9)$ by Kato's theorem~\cite{Kato1972,ReedSimonII}, and its closure coincides with its Friedrichs extension and preserves $\Hphys$.
+
+\begin{theorem}[Upgraded 9D Confinement and Oscillator Lower Bound]\label{thm:confinement}
+As quadratic forms on $Q(H_3) \subset L^2(\R^9)$ (and hence on $\Hphys$),
+\begin{equation}\label{eq:confinement}
+H_3 \succeq \frac{1}{4}p^2 + \frac{3}{2\sqrt{2}}\,r
+\qquad\text{and}\qquad
+H_3 \succeq \sqrt{\frac{9}{8}\!\left(2N_9 + \frac{9}{2}\right)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix any $\alpha \in (0, 1/2)$ and distribute the remaining kinetic energy and potential over the six ordered pairs $i \neq j$:
+\[
+H_3 - \alpha p^2 = \sum_{i \neq j} \left[\frac{1 - 2\alpha}{4}(-\Delta_{x_j}) + \frac{1}{4}|x_i \times x_j|^2\right].
+\]
+For fixed nonzero $x_i$, the transverse two-dimensional oscillator in $x_j^\perp \in x_i^\perp$ satisfies $a(-\Delta_2) + b|x_j^\perp|^2 \succeq 2\sqrt{ab}$, giving $\frac{1-2\alpha}{4}(-\Delta_{x_j}) + \frac{1}{4}|x_i\times x_j|^2 \succeq \frac{1}{2}\sqrt{1-2\alpha}\,|x_i|$. Summing over all six ordered pairs yields $H_3 \succeq \alpha p^2 + \sqrt{1-2\alpha}\sum_{i=1}^3 |x_i|$.
+
+Because $H_3$ and $p^2$ are invariant under spatial rotations $X \mapsto X R$ ($R \in \mathrm{SO}(3)$), the same inequality holds with $\sum_{i=1}^3 |X R e_i|$ for every $R \in \mathrm{SO}(3)$. Averaging over normalized Haar measure on $\mathrm{SO}(3)$ gives
+\[
+H_3 \succeq \alpha p^2 + 3\sqrt{1-2\alpha}\int_{S^2} |X u|\,d\mu(u).
+\]
+In terms of the singular values $s_1, s_2, s_3$ of $X$ (satisfying $s_1^2 + s_2^2 + s_3^2 = r^2$), the integral $\int_{S^2} (\sum_{k=1}^3 s_k^2 u_k^2)^{1/2}\,d\mu(u)$ is a concave function of $(s_1^2, s_2^2, s_3^2)$ on the simplex $\sum s_k^2 = r^2$, so it attains its minimum at a rank-$1$ extreme point $(r^2, 0, 0)$, where $\int_{S^2}|u_1|\,d\mu(u) = \frac{1}{2}$. Setting $\alpha = \frac{1}{4}$ proves the first bound $H_3 \succeq \frac{1}{4}p^2 + \frac{3}{2\sqrt{2}}r$ (a $50\%$ improvement over $\sum_i|x_i| \ge r$).
+
+Now let $a = \frac{1}{4}$, $b = \frac{3}{2\sqrt{2}}$, and let $K$ be the unique self-adjoint closure of $K_0 = a p^2 + b r$ on the operator core $C_c^\infty(\R^9)$~\cite{Kato1972,ReedSimonII}. For any $u \in C_c^\infty(\R^9 \setminus \{0\})$ (which is also a core for $K$ in dimension $d = 9 \ge 5$), integrating by parts gives
+\[
+\langle u, \{p^2, r\} u\rangle = 2\int_{\R^9} r|\nabla u|^2 - 8\int_{\R^9} \frac{|u|^2}{r}.
+\]
+By the weighted Hardy inequality in $\R^d$ ($\int r|\nabla u|^2 \ge \frac{(d-1)^2}{4}\int \frac{|u|^2}{r}$, proved by expanding $\int r|\nabla u + \frac{d-1}{2r}\hat{x}\,u|^2 \ge 0$), we obtain
+\[
+\langle u, \{p^2, r\} u\rangle \ge \left(\frac{(d-1)^2}{2} - (d-1)\right)\int_{\R^d}\frac{|u|^2}{r} \ge 0 \qquad (d \ge 3).
+\]
+Consequently, $\|K_0 u\|^2 = a^2\|p^2 u\|^2 + b^2\|r u\|^2 + ab\langle u, \{p^2, r\} u\rangle \ge a^2\|p^2 u\|^2 + b^2\|r u\|^2$. Completing the square in $p^2$ via $a^2 p^4 \succeq b^2 p^2 - \frac{b^4}{4a^2}I$ yields
+\[
+\|K_0 u\|^2 \ge b^2\left\langle u, \left(p^2 + r^2 - \frac{b^2}{4a^2}\right) u\right\rangle
+= \frac{9}{8}\left\langle u, \left(2N_9 + \frac{9}{2}\right) u\right\rangle,
+\]
+since $b^2 = \frac{9}{8}$, $\frac{b^2}{4a^2} = \frac{9}{2}$, and $9 - \frac{9}{2} = \frac{9}{2}$. Graph-norm extension to $\Dom(K)$ gives $K^2 \succeq \frac{9}{8}(2N_9 + \frac{9}{2}) \succeq \frac{81}{16}I$, and unbounded L\"owner--Heinz operator monotonicity of the square root yields $H_3 \succeq K \succeq \sqrt{\frac{9}{8}(2N_9 + \frac{9}{2})}$.
+\end{proof}
+
+\begin{corollary}[Global Tail Positivity and Analytic High-Spin Exclusion]\label{cor:tail}
+Let $P_{19} := \mathbf{1}_{N_9 \le 19}$, $D := 7(I - P_{19})$, and $\Arem := H_3 - D$. Since $D$ commutes with $N_9$ and $\sqrt{\frac{9}{8}(2\cdot 20 + \frac{9}{2})} = \sqrt{50.0625} \approx 7.0754858 > 7$, Theorem~\ref{thm:confinement} gives
+\[
+\Arem = H_3 - 7(I - P_{19}) \succeq \big(\sqrt{50.0625} - 7\big) I > 0.0754\,I \succ 0
+\]
+globally on $\Hphys$. Moreover, on any spatial angular-momentum sector of spin $J \in \N$, every $9\mathrm{D}$ hyperspherical harmonic has degree $\ell \ge J$; combining the $9\mathrm{D}$ centrifugal barrier $\ell(\ell+7)/r^2$ with the $9\mathrm{D}$ radial Hardy inequality $(7/2)^2/r^2$ gives $p^2 \succeq (J + \frac{7}{2})^2 / r^2$. Substituting into $H_3 \succeq \frac{1}{4}p^2 + \frac{3}{2\sqrt{2}}r$ yields
+\[
+H_3|_{\Hphys^{(J)}} \succeq \inf_{r > 0}\!\left(\frac{(J + 7/2)^2}{4r^2} + \frac{3}{2\sqrt{2}}r\right) I
+= \left[\frac{243}{128}\!\left(J + \frac{7}{2}\right)^2\right]^{1/3} I.
+\]
+For every $J \ge 9$, this gives $H_3|_{\Hphys^{(J)}} \succeq (\frac{243}{128}\cdot \frac{625}{4})^{1/3} I \approx 6.6691\,I > \frac{13}{2}I$.
+\end{corollary}
+
+\section{Uniform Highest-Weight Invariant Calculus and Bazley--Rump Closure}
+
+In Bargmann space $\mathcal{F} = \C[Y_{ai}]$ ($a, i \in \{1, 2, 3\}$), creation and annihilation operators act as $a_{ai}^\dagger = Y_{ai}$ and $a_{ai} = \partial_{Y_{ai}}$ with Fischer inner product $\langle f, g\rangle = \overline{f}(\partial_Y)g(Y)|_{Y=0}$. By Weyl's First and Second Fundamental Theorems~\cite{Weyl1946} for $\mathrm{SO}(3)_{\mathrm{color}}$ acting on $Y \in \C^{3\times 3}$, the color-invariant polynomial ring is $\C[Q] \oplus D\,\C[Q]$, where $Q = Y^T Y$ is symmetric ($6$ entries), $D = \det Y$ satisfies $D^2 = \det Q$, and spatial parity $P: Y \mapsto -Y$ acts as $+1$ on $\C[Q]$ and $-1$ on $D\,\C[Q]$.
+
+\begin{proposition}[Exact $\mathrm{SO}(3)_{\mathrm{space}}$ Highest-Weight Ring and Invariant Calculus]\label{prop:invcalc}
+Let $e_1 = \Tr Q$, $e_2 = \frac{1}{2}((\Tr Q)^2 - \Tr Q^2)$, $e_3 = \det Q$, and for the null polarization vector $z = (1, i, 0)$ define $A = z^T Q z$ (spin $2$, deg $2$), $B = z^T Q^2 z$ (spin $2$, deg $4$), and $C = \det(z, Qz, Q^2 z)$ (spin $3$, deg $6$). Then:
+\begin{enumerate}
+\item \emph{Spin-$1$ selection rule:} $\Hphys^{(J=1^+)} = \Hphys^{(J=1^-)} = 0$ identically.
+\item \emph{Uniform highest-weight basis:} For every $(J, \epsilon) \in \N \times \{0, 1\}$ (parity $P = (-1)^\epsilon$), the highest-weight subspace $(J, M_z = J, P)$ of $\mathcal{F}^{\mathrm{SO}(3)_{\mathrm{color}}}$ has a basis of monomials
+\[
+D^\epsilon e_1^a e_2^b e_3^c A^u B^v C^w,
+\qquad a, b, c, u, v \in \N,\;\; w \in \{0, 1\},\;\; 2u + 2v + 3w = J,
+\]
+with $C^2 = -B^3 + 2e_1 A B^2 - e_1^2 A^2 B - e_2 A^2 B + e_1 e_2 A^3 - e_3 A^3$ and Hilbert series $\mathcal{P}_{J^\epsilon}(t) = t^{3\epsilon}\big(\sum_{2u+2v+3w=J} t^{2u+4v+6w}\big) / ((1-t^2)(1-t^4)(1-t^6))$. By $\mathrm{SO}(3)_{\mathrm{space}}$-invariance of $H_3$, an eigenvalue of multiplicity $m$ on the highest-weight slice $(J, M_z = J, P)$ has exact multiplicity $(2J + 1)m$ in $\Hphys^{(J, P)}$ via the lowering operator $L_-$.
+\item \emph{Closed pure-integer $(\Delta_Y, \Gamma)$ calculus and exact $H_3$:} The Laplacian $\Delta_Y = \sum_{a,i} \partial_{Y_{ai}}^2$ preserves every highest-weight space $(J, M_z=J, P)$, while the carr\'e du champ $\Gamma(f, g) = \sum_{a,i}(\partial_{Y_{ai}} f)(\partial_{Y_{ai}} g)$ is $\mathrm{SO}(3)_{\mathrm{space}}$-equivariant and maps highest-weight states of weights $(J_1, P_1)$ and $(J_2, P_2)$ into the highest-weight space $(J_1 + J_2, P_1 P_2)$. On the six generators,
+\begin{align*}
+\Delta_Y(e_1, e_2, e_3, A, B, C) &= (18,\, 8e_1,\, 2e_2,\, 0,\, 22A,\, 0), \\
+\Gamma(D, (e_1, e_2, e_3, A, B, C))/D &= (6,\, 4e_1,\, 2e_2,\, 0,\, 4A,\, 0), \qquad \Delta_Y D = 0,
+\end{align*}
+with $\Gamma(e_1, g) = 2\deg(g)\,g$ and all $21$ contractions $\Gamma(g_i, g_j)$ tabulated in \texttt{scripts/verify\_luscher\_ymqm.py}. On Bargmann space, $X = \frac{1}{\sqrt{2}} e^{\Delta_Y/2} Y e^{-\Delta_Y/2}$ yields the exact quartic-bandwidth ($|\Delta N_9| \le 4$) representation
+\begin{equation}\label{eq:H3-bargmann}
+H_3 = \frac{1}{2}\!\left(N_9 + \frac{9}{2}\right) - \frac{1}{4}(e_1 + \Delta_Y) + \frac{1}{8}\sum_{k=0}^4 \frac{1}{k!\,2^k}\operatorname{ad}_{\Delta_Y}^k(e_2),
+\end{equation}
+and exact integer Fischer Gram matrices via $e_1^\dagger = \Delta_Y$, $e_2^\dagger = \frac{1}{384}\operatorname{ad}_{\Delta_Y}^4(e_2)$, and $e_3^\dagger = \frac{1}{46080}\operatorname{ad}_{\Delta_Y}^6(e_3)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), a generic real symmetric $3\times 3$ matrix $Q$ has distinct eigenvalues, so its stabilizer in $\mathrm{SO}(3)_{\mathrm{space}}$ contains the Klein four-group of principal-axis half-turns $\operatorname{diag}(1,-1,-1)$, $\operatorname{diag}(-1,1,-1)$, $\operatorname{diag}(-1,-1,1)$. No nonzero vector in the spin-$1$ representation is fixed by these half-turns, so $\mathrm{Hom}_{\mathrm{SO}(3)}(V_1, \C[Q]\oplus D\C[Q]) = 0$.
+
+For (2), under $\mathrm{SO}(3)_{\mathrm{space}}$ the $6$-dimensional space of symmetric $3\times 3$ matrices $Q$ decomposes as $V_0 \oplus V_2$, so writing $x = t^2$ and marking $L_z$-weight by $y$, the character of $\C[Q]$ is
+\[
+F(x, y) = \frac{1}{(1-x)^2 (1-xy)(1-x/y)(1-xy^2)(1-x/y^2)}.
+\]
+The highest-weight generating function $H_{\mathrm{hw}}(x, y) = \sum_{k, J} \dim(\C[Q]_{2k}^{(J, M_z=J)}) x^k y^J$ is uniquely determined by the $\mathrm{SO}(3)$ Weyl character identity $F(x, y) = (y H_{\mathrm{hw}}(x, y) - H_{\mathrm{hw}}(x, y^{-1}))/(y - 1)$. Direct rational simplification verifies this exact identity for
+\[
+B(x, y) := \frac{1 + x^3 y^3}{(1-x)(1-x^2)(1-x^3)(1-xy^2)(1-x^2 y^2)},
+\]
+so $H_{\mathrm{hw}}(x, y) = B(x, y)$ identically across all degrees and spins! Because $e_1, e_2, e_3$ are $\mathrm{SO}(3)$-invariant and $A, B, C$ are annihilated by $L_+$ ($z = (1, i, 0)$ is the weight-$+1$ null vector), every monomial $e_1^a e_2^b e_3^c A^u B^v C^w$ ($w \in \{0, 1\}$) lies in the highest-weight subalgebra $\C[Q]^{U_+}$; moreover, $(e_1, e_2, e_3, A, B)$ are algebraically independent (their $5\times 6$ Jacobian with respect to the $6$ entries of $Q$ has full rank $5$ at $Q = \operatorname{diag}(1, 2, 3) + E_{12} + E_{21} + E_{13} + E_{31}$), while $C$ is not in $\C(e_1, e_2, e_3, A, B)$ (since $C$ changes sign under the reflection $z_3 \mapsto -z_3$ fixing $e_1, e_2, e_3, A, B$) and obeys the verified quadratic syzygy for $C^2$. Hence the monomials with $w \in \{0, 1\}$ are linearly independent with exact bivariate generating function $B(x, y) = H_{\mathrm{hw}}(x, y)$, so they form a basis of $\C[Q]^{U_+}$; multiplying by the invariant $D$ ($P = -1$, degree $3$) gives the odd-parity basis.
+
+For (3), $\Delta_Y$ and $\Gamma$ commute with $\mathrm{SO}(3)_{\mathrm{color}} \times \mathrm{SO}(3)_{\mathrm{space}}$, so $\Delta_Y$ preserves $(J, M_z = J, P)$ and $\Gamma(f, g)$ satisfies $L_+ \Gamma(f, g) = \Gamma(L_+ f, g) + \Gamma(f, L_+ g) = 0$ with additive $L_z$-weight $J_1 + J_2$. Since $[\frac{1}{2}\Delta_Y, Y_{ai}] = \partial_{Y_{ai}}$, Baker--Campbell--Hausdorff gives $e^{\Delta_Y/2} Y_{ai} e^{-\Delta_Y/2} = Y_{ai} + \partial_{Y_{ai}} = \sqrt{2}\,X_{ai}$, whence $V(X) = \frac{1}{2}e_2(X^T X) = \frac{1}{8}e^{\Delta_Y/2} e_2(Y^T Y) e^{-\Delta_Y/2}$ terminates at $k = 4$, and the lowest-degree ($k = d$) term of $e^{\Delta_Y/2} e_m e^{-\Delta_Y/2}$ is $e_m(\partial_Y) = e_m^\dagger$. All $13$ generator Laplacians, $21$ contractions, both syzygies ($D^2 = e_3$ and $C^2$), and direct $9$-variable Cartesian $H_3$ actions on $0^+, 2^+, 0^-, 3^+$ are independently cross-checked in exact Gaussian-integer arithmetic in \texttt{verify\_luscher\_ymqm.py}.
+\end{proof}
+
+\begin{theorem}[Bazley--Fox Closure and Certified Rump Sylvester Congruence]\label{thm:bazley}
+Fix a sector $(J, P)$ ($J \in \{0, 2, \dots, 8\}$) and cutoff $R \ge 20$. Let $P_R = \mathbf{1}_{N_9 \le R}$ on the highest-weight slice $\mathcal{H}_{\mathrm{hw}}^{(J,P)}$, $T := \Arem P_R : \Ran P_R \to \Ran P_{R+4}$, and $G := P_R \Arem P_R|_{\Ran P_R} \succ 0$. Then:
+\begin{enumerate}
+\item The bounded self-adjoint finite-rank perturbation of $7I$, $L_R := D + T G^{-1} T^*$~\cite{Bazley1959,BazleyFox1961}, satisfies $L_R \preceq H_3$ in the form sense and $L_R|_{\Ran(I - P_{R+4})} = 7I$. Hence for every $s < 7$,
+\begin{equation}\label{eq:two-sided}
+n_-\!\big(P_{R+4} H_3 P_{R+4} - s P_{R+4}\big) \;\le\; N_{H_3,\mathrm{hw}}^{(J,P)}(s) \;\le\; n_-\!\big(L_R|_{\Ran P_{R+4}} - s P_{R+4}\big),
+\end{equation}
+and invertibility of $L_R|_{\Ran P_{R+4}} - s P_{R+4}$ with $k$ negative eigenvalues implies the $(k{+}1)$-st eigenvalue is strictly greater than $s$.
+\item \emph{Rump Sylvester congruence~\cite{Rump2010}:} Let $M \in \R^{n\times n}$ be symmetric, $J_k := \operatorname{diag}(-I_k, +I_{n-k})$, and $R \in \R^{n\times n}$. If every row of $E := J_k - R^T M R$ satisfies $\sum_{j=1}^n |E_{ij}| < 1$ (i.e.\ $\|E\|_\infty < 1$), then $M$ is invertible with exact inertia $n_-(M) = k$ and $n_+(M) = n - k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) follows from Galerkin orthogonality $\mathfrak{a}(u, u) - \mathfrak{a}(v_*, v_*) = \mathfrak{a}(u - v_*, u - v_*) \ge 0$ for $v_* = G^{-1} T^* u$, quartic bandwidth $\Ran T \subseteq \Ran P_{R+4}$, and min--max. For (2), $E = J_k - R^T M R$ is real symmetric, so $\|E\|_1 = \|E\|_\infty$ and hence its spectral norm satisfies $\|E\|_2 \le \sqrt{\|E\|_1 \|E\|_\infty} = \|E\|_\infty < 1$. By Weyl's perturbation theorem, the $k$ lowest eigenvalues of $R^T M R = J_k - E$ lie in $(-2, 0)$ and the remaining $n - k$ lie in $(0, 2)$. In particular $R^T M R$ is invertible (so $R$ is invertible), and Sylvester's law of inertia gives $n_-(M) = k$ and $n_+(M) = n - k$.
+\end{proof}
+
+\section{Certified Glueball Spectrum, Representation Content, and Mass Gaps}
+
+\begin{theorem}[Certified Glueball Spectrum and Mass Gaps Below $13/2$]\label{thm:main}
+Let $E_0 \le E_1 \le E_2 \le \cdots$ be the eigenvalues of $H_3$ on $\Hphys = L^2(\R^{3\times 3})^{\mathrm{SO}(3)_{\mathrm{color}}}$, counted with multiplicity. Then:
+\begin{enumerate}
+\item Exactly seven eigenvalues lie in $(-\infty, 13/2]$, with exact $\mathrm{SO}(3)_{\mathrm{space}} \times \mathbb{Z}_2^P$ representation content $\mathcal{H}_{\le 13/2} \cong V_0^+ \oplus V_2^+ \oplus V_0^+$ (multiplicities $1 + 5 + 1 = 7$) and strict gap $E_7 > 13/2 = 6.50$.
+\item The lowest seven eigenvalues satisfy the certified two-sided enclosures in Table~\ref{tab:enclosures}, giving the certified tensor and excited-scalar glueball mass gaps and strict mass ratio
+\begin{align*}
+\Delta_{2^{++}} &= E(2^{++}) - E(0^{++}) \in [1.89777602,\, 1.89777950], \\
+\Delta_{0^{++*}} &= E(0^{++*}) - E(0^{++}) \in [2.26961163,\, 2.26963860], \\
+\frac{m(0^{++*})}{m(2^{++})} &= \frac{\Delta_{0^{++*}}}{\Delta_{2^{++}}} \in [1.195930,\, 1.195947] > 1.
+\end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All $16$ finite $(J, P)$ blocks ($J \in \{0, 2, \dots, 8\}, P = \pm$) are certified in $80$-digit Arb by \texttt{scripts/verify\_luscher\_ymqm.py} (recorded in \texttt{certs/luscher\_su2\_3mat\_R40\_cert.json}), with exact rational symmetry $H_{\mathrm{raw}} = H_{\mathrm{raw}}^T$ and $G \succ 0$ ($\|I - R^T G R\|_\infty < 10^{-11}$) verified on every block:
+\begin{itemize}
+\item \emph{Sector $0^+$ ($R = 40$, $\dim P_{44} = 458$):} Rump congruence certifies $n_-(L_{40} - 4.11671970\,I) = 0$, $n_-(H_{\mathrm{orth}} - 4.11671976\,I) = 1$, $n_-(L_{40} - 6.38633139\,I) = 1$, $n_-(H_{\mathrm{orth}} - 6.38635830\,I) = 2$, and $n_-(L_{40} - \frac{13}{2}I) = 2$, giving two simple eigenvalues $E_0(0^{++})$ and $E_6(0^{++*})$ in $(-\infty, 13/2]$ and the third strictly above $13/2$.
+\item \emph{Sector $2^+$ ($R = 40$, $\dim P_{44} = 764$):} Rump congruence on the highest-weight slice certifies $n_-(L_{40} - 6.01449578\,I) = 0$, $n_-(H_{\mathrm{orth}} - 6.01449920\,I) = 1$, and $n_-(L_{40} - \frac{13}{2}I) = 1$. By Proposition~\ref{prop:invcalc}(2), this produces a unique irreducible five-dimensional $2^{++}$ eigenspace $E_1 = \dots = E_5$ in $(-\infty, 13/2]$.
+\item \emph{Remaining $14$ finite blocks ($0^-, 2^-, 3^\pm, 4^\pm, 5^\pm, 6^\pm, 7^\pm, 8^\pm$, $R \in \{24, 26, 28\}$):} On every block, Rump congruence certifies $n_-(L_R - \frac{13}{2}I) = 0$ ($\|E\|_\infty < 10^{-11}$), so $H_3 > \frac{13}{2}I$ strictly.
+\item \emph{Remaining spins ($J = 1^\pm$ and $J \ge 9$):} $J = 1^\pm$ vanishes identically (Proposition~\ref{prop:invcalc}(1)), and all $J \ge 9$ satisfy $H_3|_{\Hphys^{(J)}} \succeq 6.669\,I > \frac{13}{2}I$ (Corollary~\ref{cor:tail}).
+\end{itemize}
+Summing multiplicities gives $1 + 5 + 1 = 7$ eigenvalues in $(-\infty, 13/2]$ and $E_7 > 13/2$, and interval subtraction/division yields the stated gaps and ratio.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Certified continuum enclosures computed at $80$-digit Arb working precision ($R = 40$ on $0^+, 2^+$; $R \in \{24, 26, 28\}$ on all $14$ exclusion blocks; all Gram and $13/2$-threshold Rump residuals $\|E\|_\infty < 10^{-11}$, and all sharp endpoint residuals $< 4 \times 10^{-6} \ll 1$).}
+\label{tab:enclosures}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Quantity & Sector & Mult. & Certified lower & Certified upper \\
+\midrule
+$E_0$ ($0^{++}$) & $0^+$ & $1$ & $4.11671970$ & $4.11671976$ \\
+$E_{1..5}$ ($2^{++}$) & $2^+$ & $5$ & $6.01449578$ & $6.01449920$ \\
+$E_6$ ($0^{++*}$) & $0^+$ & $1$ & $6.38633139$ & $6.38635830$ \\
+$\Delta_{2^{++}} = E(2^{++}) - E(0^{++})$ & $2^+ - 0^+$ & --- & $1.89777602$ & $1.89777950$ \\
+$\Delta_{0^{++*}} = E(0^{++*}) - E(0^{++})$ & $0^+ - 0^+$ & --- & $2.26961163$ & $2.26963860$ \\
+$m(0^{++*}) / m(2^{++})$ & ratio & --- & $1.195930$ & $1.195947$ \\
+$E_7$ & all $J^P$ & --- & $> 6.50000000\;(13/2)$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification Scope, Trust Boundary, and Reproducibility}
+
+The companion archive contains all scripts, certificates, negative controls, and Lean~4 sources (tested on Python~3.12/3.13 with \texttt{python-flint 0.9.0} and Lean \texttt{v4.36.0}):
+\begin{itemize}
+\item \textbf{Analytical proofs on paper (Sections~2--3):} Essential self-adjointness on $C_c^\infty(\R^9)$, $\mathrm{SO}(3)_{\mathrm{space}}$ Haar averaging, $9\mathrm{D}$ weighted Hardy ($\{p^2, r\} \succeq 0$), unbounded L\"owner--Heinz, Weyl's invariant theorem, and Rump Sylvester congruence.
+\item \textbf{Arb Python verifier at $80$-digit working precision (\texttt{scripts/verify\_luscher\_ymqm.py}):} Independently cross-checks all $13$ generator Laplacians, $21$ contractions, both syzygies ($D^2 = e_3$ and $C^2$), and direct $9$-variable Cartesian Bargmann $H_3$ actions on $0^+, 2^+, 0^-, 3^+$ in exact integer $(re, im)$ arithmetic, verifies exact rational symmetry $H_{\mathrm{raw}} = H_{\mathrm{raw}}^T$, certifies all $16$ finite blocks via per-row fail-closed C-FLINT Arb Rump congruence, validates mathematical/metadata equality against \texttt{certs/luscher\_su2\_3mat\_R40\_cert.json}, and verifies outward-rounded Figure~\ref{fig:overview} display formatting. A $37$-case negative-control suite (\texttt{scripts/test\_verify\_negative.py}) verifies fail-closed rejection under \texttt{python3 -B -O}.
+\item \textbf{Zero-dependency Lean~4 companion (\texttt{lean/}, \texttt{v4.36.0}, zero Mathlib):} Checks $12$ algebraic/arithmetic helper lemmas across \texttt{ConfinementBounds}, \texttt{InvariantAlgebra}, and \texttt{CertArith} (weighted-Hardy constant, cleared-denominator $N \ge 20$ and $J \ge 9$ walls, Klein four-group $J=1^\pm$ vanishing, core sector dimensions, integer-ring Bazley monotonicity, and scaled-integer gap/ratio arithmetic), plus compiled kernel \texttt{example} literal regression checks and an informational \texttt{\#print axioms} report in \texttt{AxiomAudit.lean} confirming strictly \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. Lean does not formalize unbounded Hilbert-space functional analysis or Arb matrix factorizations; the continuum spectral enclosures are external inputs to the Lean arithmetic checks.
+\end{itemize}
+
+\paragraph{Authorship and AI Assistance.}
+Analytical derivations, invariant-calculus implementation, $80$-digit Arb Rump congruence verification, Lean~4 helper formalization, and manuscript drafting were produced with AI assistance under human problem direction and oversight, supplemented by automated independent multi-model adversarial review and machine verification. A line-by-line human proof check has not yet been performed; the authors take responsibility for addressing any reported errors.
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+\end{document}

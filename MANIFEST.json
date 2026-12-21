@@ -1,0 +1,107 @@
+{
+  "bundle": "luscher-su2-glueball-gap-v2",
+  "version": "2.0.0",
+  "file_count": 20,
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "330d176df16ad29a2431a2966e4817f801d2948e672a2e40b7bd4cdac2ba8205",
+      "bytes": 1071
+    },
+    {
+      "path": "README.md",
+      "sha256": "c2bf75ca2384fbcc73b42a079fe8d5c98575bac5fed9e565d3274f6fb6d5ed30",
+      "bytes": 6760
+    },
+    {
+      "path": "THEOREM_MAP.json",
+      "sha256": "10df93e87022af65b04eb2f1b0f36d443c792a0e6b95106e97ef889bc581eee9",
+      "bytes": 2373
+    },
+    {
+      "path": "VERIFICATION.md",
+      "sha256": "88ccb0025eaeae4874ab5d572a60c3d99058132ab1c47811051fe1caa7a07dc9",
+      "bytes": 3459
+    },
+    {
+      "path": "assets/overview.png",
+      "sha256": "805f0eefd1472a5d167f154fc7bd0aed11982bdef6bfed5f30595ef8764c1151",
+      "bytes": 216359
+    },
+    {
+      "path": "certs/luscher_su2_3mat_R40_cert.json",
+      "sha256": "adc6aa209ba2a7945a611ff8fc43d0e34c9ece3a69d21877101e90977c1a3ddc",
+      "bytes": 6000
+    },
+    {
+      "path": "lean/YmqmMassGap3/AxiomAudit.lean",
+      "sha256": "e7f5a8aaea7d5d00c861d3b96d3a4fcd9417e34d2effff021365f66ad887389f",
+      "bytes": 1257
+    },
+    {
+      "path": "lean/YmqmMassGap3/CertArith.lean",
+      "sha256": "fe9ab1b9ca81db890ebfce1bee096250634237cee2812e27f05f8025530b4690",
+      "bytes": 2413
+    },
+    {
+      "path": "lean/YmqmMassGap3/ConfinementBounds.lean",
+      "sha256": "2d4b66f4f11b08a0bed7bc1f4027f5a2c0e28fc2ade74f91531ccf034cf55d31",
+      "bytes": 2015
+    },
+    {
+      "path": "lean/YmqmMassGap3/InvariantAlgebra.lean",
+      "sha256": "8c6b3db2562b186b3859075c8180b9338011611462bc2b4317bbc93c9f546dbc",
+      "bytes": 2223
+    },
+    {
+      "path": "lean/YmqmMassGap3.lean",
+      "sha256": "3be0f97a34dfb8d2fb8ca74513813e31da69e66f78cddeb3333f62828b7db7e2",
+      "bytes": 136
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "sha256": "bf535883dc51e7cf762b7e13f94e2729f4c8a23a636bf12f3656cc2446c2ca2b",
+      "bytes": 113
+    },
+    {
+      "path": "lean/lean-toolchain",
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "bytes": 25
+    },
+    {
+      "path": "paper/figs/fig1_luscher_spectrum.pdf",
+      "sha256": "4052ab3bef688a83aa148dbc75f1094bdf5074b9396b873f45aea3d52cbd794e",
+      "bytes": 38755
+    },
+    {
+      "path": "paper/main.pdf",
+      "sha256": "4553157566b71f90f4a9cbc788a62ebbf0c4bec75d581ceb02f2ad2bba96732d",
+      "bytes": 428115
+    },
+    {
+      "path": "paper/main.tex",
+      "sha256": "55480fd3715550bd497023dbcc661b58e47ae4d7799e7c773619b056eeab36cc",
+      "bytes": 29404
+    },
+    {
+      "path": "paper/refs.bib",
+      "sha256": "6b695766a6392b51cc0433af18a42240e43c832265d95f594f82e882d01d6783",
+      "bytes": 6884
+    },
+    {
+      "path": "scripts/make_figures.py",
+      "sha256": "2d74761f72d6cf0238e55f1477b925c0cf22766e21538f69d75b4527d0e973d2",
+      "bytes": 6568
+    },
+    {
+      "path": "scripts/test_verify_negative.py",
+      "sha256": "882f46fdf44eaa42fad921f0b42c9645597756f3d579bcee9f0f8943980e41de",
+      "bytes": 9451
+    },
+    {
+      "path": "scripts/verify_luscher_ymqm.py",
+      "sha256": "c239a19617ae23ac60c6f9f9067f11515702e15ed8c65c7776f85357d82c9a49",
+      "bytes": 44439
+    }
+  ]
+}

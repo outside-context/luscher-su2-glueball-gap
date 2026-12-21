@@ -1,0 +1,6 @@
+name = "ymqm-mass-gap-3"
+version = "1.0.0"
+defaultTargets = ["YmqmMassGap3"]
+
+[[lean_lib]]
+name = "YmqmMassGap3"

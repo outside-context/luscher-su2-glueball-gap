@@ -1,0 +1,252 @@
+{
+  "model": "SU(2) 3-matrix bosonic spatially constant (Luscher zero-mode) Yang-Mills QM",
+  "hamiltonian": "H_3 = (1/2) sum_{i=1}^3 (-Delta_{x_i}) + (1/2) sum_{i<j} |x_i x x_j|^2 on L^2(R^9)^{SO(3)_color}",
+  "arb_dps": 80,
+  "tail_level": 7,
+  "tail_start_N": 20,
+  "cartesian_9var_crosscheck": {
+    "laplacians_checked": 13,
+    "gammas_checked": 21,
+    "syzygies_checked": 2,
+    "H3_J0_p_N6": 7,
+    "H3_J2_p_N6": 6,
+    "H3_J0_m_N7": 4,
+    "H3_J3_p_N6": 1
+  },
+  "enclosures": {
+    "E0_0pp": {
+      "lo_scaled_1e8": 411671970,
+      "hi_scaled_1e8": 411671976,
+      "lo_str": "4.11671970",
+      "hi_str": "4.11671976",
+      "L_count_at_lo": 0,
+      "H_count_at_hi": 1,
+      "L_lo_err_inf": "6.3687e-09",
+      "H_hi_err_inf": "1.9002e-08"
+    },
+    "E1_2pp": {
+      "lo_scaled_1e8": 601449578,
+      "hi_scaled_1e8": 601449920,
+      "lo_str": "6.01449578",
+      "hi_str": "6.01449920",
+      "L_count_at_lo": 0,
+      "H_count_at_hi": 1,
+      "L_lo_err_inf": "8.6429e-09",
+      "H_hi_err_inf": "3.5334e-08"
+    },
+    "E6_0pp_star": {
+      "lo_scaled_1e8": 638633139,
+      "hi_scaled_1e8": 638635830,
+      "lo_str": "6.38633139",
+      "hi_str": "6.38635830",
+      "L_count_at_lo": 1,
+      "H_count_at_hi": 2,
+      "L_lo_err_inf": "2.5625e-06",
+      "H_hi_err_inf": "9.5215e-07"
+    },
+    "Delta_2pp": {
+      "lo_scaled_1e8": 189777602,
+      "hi_scaled_1e8": 189777950,
+      "lo_str": "1.89777602",
+      "hi_str": "1.89777950"
+    },
+    "Delta_0pp_star": {
+      "lo_scaled_1e8": 226961163,
+      "hi_scaled_1e8": 226963860,
+      "lo_str": "2.26961163",
+      "hi_str": "2.26963860"
+    },
+    "ratio_0pp_star_over_2pp": {
+      "lo_scaled_1e6": 1195930,
+      "hi_scaled_1e6": 1195947,
+      "lo_str": "1.195930",
+      "hi_str": "1.195947"
+    },
+    "E7_lower_threshold_scaled_1e8": 650000000,
+    "E7_lower_threshold_frac": "13/2"
+  },
+  "sectors": {
+    "0+": {
+      "J": 0,
+      "parity": "+",
+      "R": 40,
+      "N_max": 44,
+      "dim_full": 458,
+      "dim_R": 358,
+      "G_pos_err_inf": "3.0115e-13",
+      "N_H_below_13_2_ub": 2,
+      "L_13_2_err_inf": "4.1911e-12"
+    },
+    "2+": {
+      "J": 2,
+      "parity": "+",
+      "R": 40,
+      "N_max": 44,
+      "dim_full": 764,
+      "dim_R": 588,
+      "G_pos_err_inf": "1.0228e-12",
+      "N_H_below_13_2_ub": 1,
+      "L_13_2_err_inf": "2.0750e-12"
+    },
+    "0-": {
+      "J": 0,
+      "parity": "-",
+      "R": 26,
+      "N_max": 30,
+      "dim_full": 123,
+      "dim_R": 83,
+      "G_pos_err_inf": "5.1844e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "5.7139e-13"
+    },
+    "2-": {
+      "J": 2,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 150,
+      "dim_R": 94,
+      "G_pos_err_inf": "1.1345e-13",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "3.2991e-12"
+    },
+    "3+": {
+      "J": 3,
+      "parity": "+",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 83,
+      "dim_R": 53,
+      "G_pos_err_inf": "3.5668e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "4.0958e-13"
+    },
+    "3-": {
+      "J": 3,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 53,
+      "dim_R": 31,
+      "G_pos_err_inf": "3.0101e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "3.1089e-13"
+    },
+    "4+": {
+      "J": 4,
+      "parity": "+",
+      "R": 28,
+      "N_max": 32,
+      "dim_full": 372,
+      "dim_R": 252,
+      "G_pos_err_inf": "3.5195e-13",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "1.4180e-12"
+    },
+    "4-": {
+      "J": 4,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 161,
+      "dim_R": 95,
+      "G_pos_err_inf": "5.4636e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "5.8449e-12"
+    },
+    "5+": {
+      "J": 5,
+      "parity": "+",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 120,
+      "dim_R": 72,
+      "G_pos_err_inf": "5.9049e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "4.6542e-13"
+    },
+    "5-": {
+      "J": 5,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 72,
+      "dim_R": 39,
+      "G_pos_err_inf": "2.4870e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "4.4230e-13"
+    },
+    "6+": {
+      "J": 6,
+      "parity": "+",
+      "R": 28,
+      "N_max": 32,
+      "dim_full": 375,
+      "dim_R": 244,
+      "G_pos_err_inf": "2.8997e-13",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "1.4195e-12"
+    },
+    "6-": {
+      "J": 6,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 148,
+      "dim_R": 81,
+      "G_pos_err_inf": "3.4277e-13",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "1.2003e-12"
+    },
+    "7+": {
+      "J": 7,
+      "parity": "+",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 125,
+      "dim_R": 70,
+      "G_pos_err_inf": "2.5465e-13",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "4.8083e-13"
+    },
+    "7-": {
+      "J": 7,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 70,
+      "dim_R": 34,
+      "G_pos_err_inf": "2.1232e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "3.4392e-13"
+    },
+    "8+": {
+      "J": 8,
+      "parity": "+",
+      "R": 26,
+      "N_max": 30,
+      "dim_full": 275,
+      "dim_R": 164,
+      "G_pos_err_inf": "1.4869e-13",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "1.9747e-12"
+    },
+    "8-": {
+      "J": 8,
+      "parity": "-",
+      "R": 24,
+      "N_max": 28,
+      "dim_full": 122,
+      "dim_R": 61,
+      "G_pos_err_inf": "3.7395e-14",
+      "N_H_below_13_2_ub": 0,
+      "L_13_2_err_inf": "1.3198e-12"
+    }
+  },
+  "analytic_selection_rules": {
+    "J1_empty": "H_{J=1^+} = H_{J=1^-} = 0 (Klein four-group principal-axis stabilizer)",
+    "high_spin_excluded": "J >= 9 => H_3^(J) >= (243/128 * (J + 7/2)^2)^(1/3) >= 6.669 > 13/2"
+  },
+  "total_certified_eigenvalues_below_13_2": 7,
+  "representation_content_below_13_2": "V_0^+ (+) V_2^+ (+) V_0^+ (dims 1 + 5 + 1 = 7)"
+}
